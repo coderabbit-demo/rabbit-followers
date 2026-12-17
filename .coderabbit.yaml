@@ -1,51 +1,305 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 
+language: en-US
+tone_instructions: Prefer concise responses (high information density, low fluff).
+early_access: false
+enable_free_tier: true
+inheritance: true
 reviews:
-  # Enable request changes workflow for code review
-  request_changes_workflow: true
-  # High-level summary in walkthrough for summarization
+  profile: chill
   high_level_summary: true
-  high_level_summary_in_walkthrough: true
-  # Sequence diagrams for visual representation
-  sequence_diagrams: true
-  # Committable suggestions
-  commit_status_enabled: true
-  fail_commit_status: true
-  # Auto features
-  auto_apply_labels: true
-  auto_assign_reviewers: true
-  auto_review:
-    enabled: true
-    drafts: true
-  # Pre-merge checks
-  pre_merge_checks:
-    docstrings:
-      mode: error
-    title:
-      mode: error
-    description:
-      mode: error
-    issue_assessment:
-      mode: error
+  high_level_summary_instructions: |
+    Give a breakdown of the changes made, grouped by area of the codebase. Keep the summary to 200 words or fewer.
+    Output Markdown in exactly this structure, with a blank line between sections:
 
+    ### CodeRabbit Summary
+
+    - **<area of the codebase>:** <description of the changes>
+
+    _Details in walkthrough._
+  high_level_summary_placeholder: '@coderabbitai summary'
+  high_level_summary_in_walkthrough: false
+  auto_title_placeholder: '@coderabbitai'
+  auto_title_instructions: ''
+  review_status: true
+  review_info: true
+  review_details: true
+  review_progress: true
+  commit_status: true
+  fail_commit_status: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  sequence_diagrams: true
+  estimate_code_review_effort: true
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: false
+  labeling_instructions: []
+  mutually_exclusive_groups: {}
+  auto_apply_labels: false
+  suggested_reviewers: true
+  auto_assign_reviewers: false
+  auto_assign_reviewers_on_drafts: true
+  suggested_reviewers_instructions: []
+  in_progress_fortune: false
+  poem: false
+  enable_prompt_for_ai_agents: true
+  path_filters:
+    - '!**/*.lock'
+    - '!**/package-lock.json'
+    - '!**/pnpm-lock.yaml'
+    - '!**/go.sum'
+    - '!**/dist/**'
+    - '!**/build/**'
+    - '!**/target/**'
+    - '!**/out/**'
+    - '!**/*.min.js'
+    - '!**/*.min.css'
+    - '!**/*.map'
+    - '!**/__snapshots__/**'
+    - '!**/*.snap'
+    - '!**/*.{png,jpg,jpeg,gif,ico,svg,woff,woff2,ttf,eot}'
+    - '!**/generated/**'
+  path_instructions:
+    - path: '**/*'
+      instructions: |
+        - Ignore minor or stylistic concerns.
+  abort_on_close: true
+  disable_cache: false
+  slop_detection:
+    enabled: true
+    include_all_authors: false
+  auto_review:
+    enabled: false
+    description_keyword: ''
+    auto_incremental_review: false
+    auto_pause_after_reviewed_commits: 5
+    ignore_title_keywords: []
+    labels:
+      - coderabbit
+    drafts: true
+    base_branches: []
+    ignore_usernames: []
+  finishing_touches:
+    docstrings:
+      enabled: true
+    unit_tests:
+      enabled: true
+    simplify:
+      enabled: false
+    autofix:
+      enabled: true
+    fix_ci:
+      enabled: true
+    resolve_merge_conflict:
+      enabled: true
+    custom: []
+  pre_merge_checks:
+    override_requested_reviewers_only: false
+    docstrings:
+      mode: warning
+      threshold: 80
+    title:
+      mode: warning
+      requirements: ''
+    description:
+      mode: warning
+    issue_assessment:
+      mode: warning
+    custom_checks: []
+  post_merge_actions: []
+  tools:
+    ast-grep:
+      enabled: true
+      rule_dirs: []
+      util_dirs: []
+      essential_rules: true
+      packages: []
+    shellcheck:
+      enabled: true
+    ruff:
+      enabled: true
+    markdownlint:
+      enabled: true
+    github-checks:
+      enabled: true
+    languagetool:
+      enabled: true
+      enabled_rules: []
+      disabled_rules: []
+      enabled_categories: []
+      disabled_categories: []
+      enabled_only: false
+      level: default
+    biome:
+      enabled: true
+    hadolint:
+      enabled: true
+    swiftlint:
+      enabled: true
+    phpstan:
+      enabled: true
+      level: default
+    phpmd:
+      enabled: true
+    phpcs:
+      enabled: true
+    golangci-lint:
+      enabled: true
+    yamllint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: true
+    checkov:
+      enabled: true
+    tflint:
+      enabled: true
+    detekt:
+      enabled: true
+    eslint:
+      enabled: true
+      e18e:
+        enabled: true
+    flake8:
+      enabled: true
+    fbinfer:
+      enabled: true
+      enable_java: false
+    fortitudeLint:
+      enabled: true
+    rubocop:
+      enabled: true
+    buf:
+      enabled: true
+    regal:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    pmd:
+      enabled: true
+    clang:
+      enabled: true
+    cppcheck:
+      enabled: true
+    vale:
+      enabled: true
+    verilator:
+      enabled: true
+    opengrep:
+      enabled: true
+    semgrep:
+      enabled: true
+    circleci:
+      enabled: true
+    clippy:
+      enabled: true
+    sqlfluff:
+      enabled: true
+    squawk:
+      enabled: true
+    trivy:
+      enabled: true
+    prismaLint:
+      enabled: true
+    pylint:
+      enabled: true
+    oxc:
+      enabled: true
+    shopifyThemeCheck:
+      enabled: true
+    luacheck:
+      enabled: true
+    brakeman:
+      enabled: true
+    dotenvLint:
+      enabled: true
+    htmlhint:
+      enabled: true
+    stylelint:
+      enabled: true
+    checkmake:
+      enabled: true
+    osvScanner:
+      enabled: true
+    oasdiff:
+      enabled: true
+    reactDoctor:
+      enabled: true
+    presidio:
+      enabled: true
+    blinter:
+      enabled: true
+    smartyLint:
+      enabled: true
+    emberTemplateLint:
+      enabled: true
+    skillspector:
+      enabled: true
+    psscriptanalyzer:
+      enabled: true
+  allow_author_approval: false
+  auto_approvals:
+    enabled: false
+    max_merge_risk: minimal
+    allow_author_approval: false
+    max_security_risk: minimal
 chat:
+  art: true
+  allow_non_org_members: false
+  auto_reply: true
   integrations:
     jira:
-      usage: enabled
+      usage: auto
+      issue_template: ''
     linear:
-      usage: enabled
-
+      usage: auto
 knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns: []
   learnings:
-    scope: global
+    scope: local
+    approval_delay: 0
   issues:
-    scope: global
+    scope: auto
   jira:
-    usage: enabled
+    usage: auto
+    project_keys: []
+    excluded_project_keys: []
   linear:
-    usage: enabled
+    usage: auto
+    team_keys: []
   pull_requests:
-    scope: global
+    scope: auto
   mcp:
-    usage: enabled
+    usage: auto
+    disabled_servers: []
+  automatic_linking_mode: auto
+  automatic_repository_linking: false
+  linked_repositories: []
+code_generation:
+  docstrings:
+    language: en-US
+    path_instructions: []
+  unit_tests:
+    path_instructions: []
+issue_enrichment:
+  auto_enrich:
+    enabled: false
+  planning:
+    enabled: true
+    auto_planning:
+      enabled: true
+      labels: []
+  labeling:
+    labeling_instructions: []
+    auto_apply_labels: false
 
